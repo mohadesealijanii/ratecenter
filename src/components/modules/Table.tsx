@@ -33,7 +33,14 @@ interface TableProps<T> {
   customHeaderContent?: React.ReactNode; // 👈 اضافه شد
 }
 
-function Table<T extends { id: string | number }>({
+function Table<
+  T extends {
+    createdDate: IntrinsicAttributes &
+      ClassAttributes<HTMLTableRowElement> &
+      HTMLAttributes<HTMLTableRowElement>;
+    id: string | number;
+  }
+>({
   data,
   columns,
   title,
@@ -111,17 +118,14 @@ function Table<T extends { id: string | number }>({
           <div className="flex items-center gap-4">
             <button
               onClick={handleBack}
-              className="flex items-center justify-center w-10 h-10 rounded-full bg-light  hover:bg-blue-500 text-white transition"
+              className="flex  items-center justify-center w-10 h-10 rounded-full bg-light  hover:bg-blue-500 text-white transition"
             >
               <LuArrowLeftFromLine size={18} />
             </button>
-            <h1 className="text-2xl text-rose">{title}</h1>
+            <h1 className="hidden md:block text-2xl text-rose">{title}</h1>
           </div>
 
-          {customHeaderContent && (
-            <div>
-              {customHeaderContent}</div>
-          )}
+          {customHeaderContent && <div>{customHeaderContent}</div>}
           <div className="flex items-center gap-4">
             {searchField}
             {addButton}
@@ -141,7 +145,7 @@ function Table<T extends { id: string | number }>({
                   {columns.map((col, idx) => (
                     <th
                       key={idx}
-                      className="p-3 font-normal text-sm bg-white text-light sticky top-0 z-10"
+                      className="p-3 font-normal text-start text-sm bg-white text-light sticky top-0 z-10"
                     >
                       {col.label}
                     </th>
@@ -152,9 +156,10 @@ function Table<T extends { id: string | number }>({
                 {data.length > 0 ? (
                   data.map((item, idx) => (
                     <tr
-                      key={item.id}
-                      className={`${idx % 2 === 0 ? "bg-white" : "bg-blue-50"
-                        } hover:bg-blue-100 text-sm text-slate-800 font-light transition-colors duration-200`}
+                      key={`${item.id}-${idx}`}
+                      className={`${
+                        idx % 2 === 0 ? "bg-white" : "bg-blue-50"
+                      } hover:bg-blue-100 text-sm text-slate-800 font-light transition-colors duration-200`}
                     >
                       {renderRow(item)}
                     </tr>

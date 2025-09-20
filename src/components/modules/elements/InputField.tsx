@@ -2,6 +2,7 @@ import React from "react";
 import { Dropdown } from "primereact/dropdown";
 import { Calendar } from "primereact/calendar";
 import { MultiSelect } from "primereact/multiselect";
+import { InputSwitch } from "primereact/inputswitch";
 
 interface InputFieldProps {
   id: string;
@@ -16,7 +17,9 @@ interface InputFieldProps {
     | "multiSelect"
     | "number"
     | "password"
+    | "toggleSwitch"
     | "email";
+
   value?: any;
   name?: string;
   onChange?: (e: any) => void;
@@ -33,6 +36,7 @@ interface InputFieldProps {
   dateFormat?: string;
   showButtonBar?: boolean;
   suffix?: React.ReactNode;
+  checked?: boolean;
 }
 
 const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
@@ -57,6 +61,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
       dateFormat = "yy-mm-dd",
       showButtonBar = true,
       suffix = null,
+      checked = false,
     },
     ref
   ) => {
@@ -112,7 +117,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             showClear={showClear}
             itemTemplate={itemTemplate}
             valueTemplate={valueTemplate}
-            className={`custom-dropdown w-full rounded-2xl pt-2 text-sm ${
+            className={`custom-dropdown lg:w-44 w-34  rounded-2xl pt-2 text-sm ${
               className ?? ""
             }`}
             disabled={disabled}
@@ -128,6 +133,8 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             className="custom-dropdown w-full pt-2 rounded-2xl"
             disabled={disabled}
           />
+        ) : type === "toggleSwitch" ? (
+          <InputSwitch checked={checked} onChange={onChange} />
         ) : type === "multiSelect" ? (
           <MultiSelect
             id={id}

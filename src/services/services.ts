@@ -60,13 +60,50 @@ export const baserCurrency = async (data: any) => {
   return res.json();
 };
 
-
-
 // Get rates using token from cookies
 export const getRateFrom = async (id: number) => {
   const token = getToken();
   const res = await fetch(
     `http://173.208.241.149:8888/IS/api/v1/BaseCurrencyRate/GetRateFrom/${id}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch rates");
+
+  const response = await res.json();
+  return response;
+};
+
+//adminGetRate
+export const getRateByCompetitor = async (id: number) => {
+  const token = getToken();
+  const res = await fetch(
+    `http://173.208.241.149:8888/IS/api/v1/AdminGetRage/getRateByCompetitorId/${id}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(id),
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch rates");
+
+  const response = await res.json();
+  return response;
+};
+export const myCompetitor = async () => {
+  const token = getToken();
+  const res = await fetch(
+    `http://173.208.241.149:8888/IS/api/v1/AdminGetRage/MyCompetitor`,
     {
       method: "GET",
       headers: {

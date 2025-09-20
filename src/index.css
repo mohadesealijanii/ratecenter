@@ -11,7 +11,7 @@
   --color-sun: #FFC107;
   --color-grass: #12D18E;
   --color-lighter: #60a5f7;
-  --color-light-hover: #364ebe;
+  --color-light-hover: #0b54ff;
   --color-donut: #ff928b;
   --color-creamy: #fec89a;
   --color-sage: #55a630;
@@ -140,11 +140,12 @@ h2 {
 .custom-dropdown .p-dropdown-trigger,
 .custom-dropdown .p-calendar .p-multiselect {
   border-radius: 1rem;
-  margin-top: -0.5px;
+  margin-top: 3px;
+  margin-left: 7px;
 }
 
 .custom-dropdown {
-  border: 1px solid rgb(11, 84, 255);
+  border: 1px solid #0b54ff;
   transition: all 0.3s;
 }
 
