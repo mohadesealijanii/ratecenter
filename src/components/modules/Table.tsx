@@ -30,12 +30,12 @@ interface TableProps<T> {
   helpButton?: React.ReactNode;
   advancedSearchMode?: boolean;
   advancedSearchComponent?: React.ReactNode;
-  customHeaderContent?: React.ReactNode; // 👈 اضافه شد
+  customHeaderContent?: React.ReactNode;
 }
 
 function Table<
   T extends {
-    createdDate: IntrinsicAttributes &
+    createdDate?: IntrinsicAttributes &
       ClassAttributes<HTMLTableRowElement> &
       HTMLAttributes<HTMLTableRowElement>;
     id: string | number;
@@ -111,10 +111,10 @@ function Table<
   const handleBack = () => navigate(-1);
 
   return (
-    <div className="min-h-[calc(100vh-100px)] flex justify-center py-10 px-4 ">
-      <div className="relative w-full -mt-10 max-w-6xl bg-white shadow-lg rounded-2xl overflow-hidden">
+    <div className="min-h-[calc(100vh-100px)] flex justify-center py-10 px-4">
+      <div className="relative w-full -mt-10 max-w-6xl bg-white rounded shadow-lg overflow-hidden">
         {/* Header */}
-        <div className="flex justify-between items-center p-5 bg-gradient-to-r from-blue-200 rounded-t-2xl">
+        <div className="flex justify-between items-center p-5 bg-gradient-to-r from-blue-200 rounded-t">
           <div className="flex items-center gap-4">
             <button
               onClick={handleBack}
@@ -122,7 +122,7 @@ function Table<
             >
               <LuArrowLeftFromLine size={18} />
             </button>
-            <h1 className="hidden md:block text-2xl text-rose">{title}</h1>
+            <h1 className="hidden md:block text text-rose">{title}</h1>
           </div>
 
           {customHeaderContent && <div>{customHeaderContent}</div>}
@@ -155,14 +155,9 @@ function Table<
               <tbody>
                 {data.length > 0 ? (
                   data.map((item, idx) => (
-                    <tr
-                      key={`${item.id}-${idx}`}
-                      className={`${
-                        idx % 2 === 0 ? "bg-white" : "bg-blue-50"
-                      } hover:bg-blue-100 text-sm text-slate-800 font-light transition-colors duration-200`}
-                    >
+                    <React.Fragment key={`${item.id}-${idx}`}>
                       {renderRow(item)}
-                    </tr>
+                    </React.Fragment>
                   ))
                 ) : (
                   <tr>

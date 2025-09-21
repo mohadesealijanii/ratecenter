@@ -73,7 +73,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             id={id}
             name={name}
             onChange={onChange}
-            className="peer w-full border border-grey/30 rounded-2xl pl-3 pr-10 h-14.5 pt-7 text-sm 
+            className="peer w-full border border-grey/30 rounded pl-3 pr-10 h-14.5 pt-7 text-sm 
                      focus:outline-none focus:border-light focus:ring-1 focus:ring-light 
                      hover:border-light bg-white transition-all"
           />
@@ -86,7 +86,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             placeholder=" "
             className={`${
               className ?? ""
-            } peer w-full border border-grey/30 rounded-2xl pl-3 pr-3 pt-6 pb-1 text-sm 
+            } peer w-full border border-grey/30 rounded pl-3 pr-3 pt-6 pb-1 text-sm 
              focus:outline-none focus:border-light focus:ring-1 focus:ring-light 
              hover:border-light bg-white transition-all resize-none h-22`}
             required={required}
@@ -100,7 +100,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             options={options}
             optionLabel={optionLabel}
             placeholder={placeholder}
-            className={`custom-dropdown w-full pt-2 rounded-2xl text-sm ${
+            className={`custom-dropdown w-full pt-2 rounded text-sm ${
               className ?? ""
             }`}
             disabled={disabled}
@@ -117,7 +117,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             showClear={showClear}
             itemTemplate={itemTemplate}
             valueTemplate={valueTemplate}
-            className={`custom-dropdown lg:w-44 w-34  rounded-2xl pt-2 text-sm ${
+            className={`custom-dropdown lg:w-44 w-34  rounded pt-2 text-sm ${
               className ?? ""
             }`}
             disabled={disabled}
@@ -130,7 +130,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             placeholder={placeholder}
             dateFormat={dateFormat}
             showButtonBar={showButtonBar}
-            className="custom-dropdown w-full pt-2 rounded-2xl"
+            className="custom-dropdown w-full pt-2 rounded"
             disabled={disabled}
           />
         ) : type === "toggleSwitch" ? (
@@ -143,7 +143,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
             options={options}
             optionLabel={optionLabel}
             placeholder={placeholder}
-            className={`custom-dropdown w-full pt-2 rounded-2xl text-sm ${
+            className={`custom-dropdown w-full pt-2 rounded text-sm ${
               className ?? ""
             }`}
             disabled={disabled}
@@ -160,7 +160,7 @@ const InputField = React.forwardRef<HTMLInputElement | null, InputFieldProps>(
               placeholder=" "
               className={`${
                 className ?? ""
-              } peer w-full border border-grey/30 rounded-2xl pl-3 pr-10 pt-6 pb-3 text-sm 
+              } peer w-full border border-grey/30 rounded pl-3 pr-10 pt-6 pb-3 text-sm 
                focus:outline-none focus:border-light focus:ring-1 focus:ring-light 
                hover:border-light bg-inherit transition-all`}
               required={required}

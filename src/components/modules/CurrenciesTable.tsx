@@ -155,7 +155,7 @@ function CurrenciesTable() {
 
   const customHeaderContent = (
     <div className="flex mx-auto absolute right-5 -top-1 rounded-3xl p-4">
-      <div className="flex items-center mr-5 border border-light-hover rounded-2xl  p-2">
+      <div className="flex items-center mr-5 border border-light-hover rounded  p-2">
         <InputField
           type="toggleSwitch"
           checked={filterOn}

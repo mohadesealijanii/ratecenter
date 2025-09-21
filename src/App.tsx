@@ -10,6 +10,10 @@ import Cookies from "js-cookie";
 import CurrencyRatesPage from "./components/pages/CurrencyRatesPage";
 import SignInPage from "./components/pages/SignInPage";
 import CompetitorsPage from "./components/pages/CompetitorsPage";
+import Header from "./components/modules/Header";
+import SideBar from "./components/modules/SideBar";
+import UsersPage from "./components/pages/UsersPage";
+import CurrencyPage from "./components/pages/CurrencyPage";
 
 function App() {
   const [authToken, setAuthToken] = useState<string | null>(null);
@@ -45,37 +49,72 @@ function App() {
   if (!initialized) return null; // prevent flash before token check
 
   return (
-    <Routes>
-      <Route
-        path="/login"
-        element={
-          authToken ? (
-            <Navigate to="/" replace />
-          ) : (
-            <SignInPage setAuthToken={setAuthToken} />
-          )
-        }
-      />
-
-      <Route
-        path="/rates"
-        element={
-          authToken ? <CurrencyRatesPage /> : <Navigate to="/login" replace />
-        }
-      />
-      <Route
-        path="/competitors"
-        element={
-          authToken ? <CompetitorsPage /> : <Navigate to="/login" replace />
-        }
-      />
-
-      {/* Optional fallback */}
-      <Route
-        path="*"
-        element={<Navigate to={authToken ? "/rates" : "/login"} replace />}
-      />
-    </Routes>
+    <>
+      {authToken && <Header />}
+      <div className="flex p-10">
+        <div className="">{authToken && <SideBar />}</div>
+        <div className="relative flex-1">
+          <Routes>
+            <Route
+              path="/login"
+              element={
+                authToken ? (
+                  <Navigate to="/" replace />
+                ) : (
+                  <SignInPage setAuthToken={setAuthToken} />
+                )
+              }
+            />
+            <Route
+              path="/rates"
+              element={
+                authToken ? (
+                  <CurrencyRatesPage />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              }
+            />
+            <Route
+              path="/competitors"
+              element={
+                authToken ? (
+                  <CompetitorsPage />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              }
+            />
+            <Route
+              path="/users"
+              element={
+                authToken ? (
+                  <UsersPage />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              }
+            />
+            <Route
+              path="/currency"
+              element={
+                authToken ? (
+                  <CurrencyPage />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <Navigate to={authToken ? "/rates" : "/login"} replace />
+              }
+            />
+          </Routes>
+        </div>
+      </div>
+    </>
   );
 }
 

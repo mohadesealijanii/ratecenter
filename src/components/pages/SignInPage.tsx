@@ -46,7 +46,7 @@ export default function SignInPage({ setAuthToken }: LoginProps) {
       <div className="absolute -z-1 circle-gradient-rose top-0 right-0 "></div>
       <form
         onSubmit={handleLogin}
-        className="bg-white -mt-20 flex items-center flex-col h-120 shadow-md rounded-4xl p-8 w-5/6"
+        className="bg-white -mt-20 flex items-center flex-col h-120 shadow-md rounded-md p-8 w-5/6"
       >
         <h2 className="text-4xl text-rose mt-15 font-bold mb-6 text-center">
           Login
@@ -76,7 +76,7 @@ export default function SignInPage({ setAuthToken }: LoginProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded-4xl hover:bg-blue-700"
+            className="w-full bg-blue-600 text-white py-3 rounded transition-colors duration-300 hover:bg-blue-700"
           >
             {loading ? <ButtonLoader /> : "Submit"}
           </button>

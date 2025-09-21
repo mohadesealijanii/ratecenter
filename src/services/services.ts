@@ -118,3 +118,106 @@ export const myCompetitor = async () => {
   const response = await res.json();
   return response;
 };
+
+
+//adminUsers
+export const filterUser = async (data: Object) => {
+  const token = getToken();
+  const res = await fetch(
+    `http://173.208.241.149:8888/IS/api/v1/AdminUsers/Filter`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch rates");
+
+  const response = await res.json();
+  return response;
+};
+
+export const createUser = async (data: Object) => {
+  const token = getToken();
+  const res = await fetch(
+    `http://173.208.241.149:8888/IS/api/v1/AdminUsers/Create`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch rates");
+
+  const response = await res.json();
+  return response;
+}
+
+export const updateUser = async (data: Object) => {
+  const token = getToken();
+  const res = await fetch(
+    `http://173.208.241.149:8888/IS/api/v1/AdminUsers/Update`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch rates");
+
+  const response = await res.json();
+  return response;
+};
+
+export const deleteUser = async (data: Object) => {
+  const token = getToken();
+  const res = await fetch(
+    `http://173.208.241.149:8888/IS/api/v1/AdminUsers/Delete/${id}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch rates");
+
+  const response = await res.json();
+  return response;
+};
+
+export const changeActivate = async (data: Object) => {
+  const token = getToken();
+  const res = await fetch(
+    `http://173.208.241.149:8888/IS/api/v1/AdminUsers/ChangeActivate/${id}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    }
+  );
+
+  if (!res.ok) throw new Error("Failed to fetch rates");
+
+  const response = await res.json();
+  return response;
+};
+
